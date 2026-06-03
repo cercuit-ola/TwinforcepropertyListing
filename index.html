@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Twinforce Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100vh}
+body{font-family:'Inter',system-ui,sans-serif;background:#fff;color:#1a1a1a;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit}
+a{text-decoration:none}
+ul{list-style:none}
+
+/* ─── NAV ────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:999;
+  background:#ffffff;
+  border-bottom:1px solid #e4e7ec;
+  height:58px;
+  display:flex;align-items:center;
+  padding:0 28px;
+  gap:0;
+}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0;margin-right:auto}
+.logo-box{
+  width:42px;height:42px;background:#1c3d2b;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-box svg{width:26px;height:26px}
+.logo-wordmark{display:flex;flex-direction:column;gap:1px}
+.logo-name{font-size:13.5px;font-weight:800;color:#1c3d2b;letter-spacing:0.06em;text-transform:uppercase;line-height:1}
+.logo-sub{font-size:8.5px;font-weight:500;color:#8a9099;letter-spacing:0.18em;text-transform:uppercase;line-height:1}
+
+/* Nav links */
+.nav-menu{
+  display:none;
+  align-items:center;
+  gap:30px;
+  margin-right:28px;
+}
+@media(min-width:860px){.nav-menu{display:flex}}
+.nav-menu a{
+  font-size:14px;font-weight:500;color:#4b5563;
+  white-space:nowrap;
+  padding:4px 0;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.nav-menu a.active{
+  color:#1c3d2b;font-weight:600;
+  border-bottom-color:#1c3d2b;
+}
+.nav-menu a:hover:not(.active){color:#1c3d2b}
+.nav-menu .drop{display:flex;align-items:center;gap:3px}
+.nav-menu .drop svg{width:13px;height:13px;color:#6b7280;flex-shrink:0}
+
+/* Nav right */
+.nav-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn-saved{
+  display:flex;align-items:center;gap:7px;
+  background:none;border:none;
+  font-size:14px;font-weight:500;color:#374151;
+  padding:7px 12px;border-radius:7px;
+  transition:background .15s;
+}
+.btn-saved:hover{background:#f3f4f6}
+.btn-saved svg{width:20px;height:20px;color:#374151;flex-shrink:0}
+.btn-list{
+  background:#1c3d2b;color:#fff;
+  font-size:13.5px;font-weight:600;
+  padding:9px 22px;
+  border:none;border-radius:8px;
+  transition:background .15s;
+  white-space:nowrap;
+}
+.btn-list:hover{background:#245237}
+.btn-hamburger{
+  display:flex;flex-direction:column;gap:5px;
+  background:none;border:none;padding:5px;margin-left:4px;
+}
+.btn-hamburger span{width:22px;height:2px;background:#374151;border-radius:2px;display:block}
+@media(min-width:860px){.btn-hamburger{display:none}}
+
+/* ─── HERO ───────────────────────────────────────── */
+.hero{
+  position:relative;
+  background:#172e20;
+  min-height:430px;
+  display:flex;align-items:flex-start;
+  overflow:hidden;
+}
+.hero-img{
+  position:absolute;
+  top:0;right:0;bottom:0;
+  width:65%;
+  background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80') center/cover no-repeat;
+}
+.hero-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to right,
+    #172e20 0%,
+    #172e20 22%,
+    rgba(23,46,32,0.93) 36%,
+    rgba(23,46,32,0.72) 52%,
+    rgba(23,46,32,0.28) 75%,
+    rgba(23,46,32,0.04) 100%
+  );
+}
+/* top dark band visible in screenshot */
+.hero-topbar{
+  position:absolute;top:0;left:0;right:0;
+  height:44px;
+  background:rgba(12,26,18,0.82);
+}
+.hero-content{
+  position:relative;z-index:2;
+  width:100%;max-width:1180px;
+  margin:0 auto;
+  padding:52px 28px 48px;
+}
+.hero-h1{
+  font-size:clamp(20px,3vw,36px);
+  font-weight:700;
+  line-height:1.18;
+  color:#ffffff;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+  max-width:520px;
+}
+.hero-p{
+  font-size:clamp(13px,1.5vw,15.5px);
+  font-weight:400;
+  color:rgba(255,255,255,0.75);
+  line-height:1.68;
+  margin-bottom:30px;
+  max-width:430px;
+}
+
+/* ─── SEARCH BOX ─────────────────────────────────── */
+.sbox{
+  background:#ffffff;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 6px 30px rgba(0,0,0,0.22);
+  max-width:900px;
+}
+
+/* Tabs */
+.sbox-tabs{
+  display:flex;
+  border-bottom:1.5px solid #e9eaec;
+  padding:0 6px;
+}
+.sbox-tab{
+  font-size:14px;font-weight:600;color:#9ca3af;
+  background:none;border:none;border-bottom:2.5px solid transparent;
+  padding:14px 24px 11px;margin-bottom:-1.5px;
+  transition:color .15s,border-color .15s;
+}
+.sbox-tab.on{color:#1c3d2b;border-bottom-color:#1c3d2b}
+.sbox-tab:hover:not(.on){color:#374151}
+
+/* Fields */
+.sbox-fields{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:16px 18px 20px;
+}
+@media(min-width:680px){
+  .sbox-fields{flex-direction:row;align-items:center}
+}
+
+/* Search input */
+.f-search{
+  position:relative;
+  flex:1.8;
+  min-width:0;
+}
+.f-search svg{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:17px;height:17px;color:#9ca3af;pointer-events:none;
+}
+.f-search input{
+  width:100%;height:48px;
+  padding:0 14px 0 42px;
+  border:1.5px solid #dde1e7;border-radius:7px;
+  font-family:'Inter',sans-serif;font-size:13.5px;color:#374151;
+  background:#fff;outline:none;
+  transition:border-color .15s;
+}
+.f-search input::placeholder{color:#a0aab4}
+.f-search input:focus{border-color:#2d6a4f}
+
+/* Selects group */
+.f-selects{
+  display:flex;
+  flex-direction:column;gap:10px;flex:2.2;min-width:0;
+}
+@media(min-width:680px){.f-selects{flex-direction:row;gap:8px}}
+
+.f-sel{position:relative;flex:1;min-width:0}
+.f-sel select{
+  width:100%;height:48px;
+  padding:0 34px 0 14px;
+  border:1.5px solid #dde1e7;border-radius:7px;
+  font-family:'Inter',sans-serif;font-size:13.5px;color:#374151;
+  background:#fff;appearance:none;outline:none;
+  transition:border-color .15s;cursor:pointer;
+}
+.f-sel select:focus{border-color:#2d6a4f}
+.f-sel::after{
+  content:'';
+  position:absolute;right:13px;top:50%;
+  margin-top:-2px;transform:translateY(-50%);
+  border-width:5px 4.5px 0;border-style:solid;
+  border-color:#9ca3af transparent transparent;
+  pointer-events:none;
+}
+
+/* Search button */
+.f-btn{
+  height:48px;padding:0 26px;
+  background:#1c3d2b;color:#fff;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
+  border:none;border-radius:7px;
+  white-space:nowrap;flex-shrink:0;
+  transition:background .15s;
+  width:100%;
+}
+@media(min-width:680px){.f-btn{width:auto}}
+.f-btn:hover{background:#245237}
+.f-btn:active{opacity:.9}
+
+/* ─── FEATURE CARDS ──────────────────────────────── */
+.features{
+  background:#fff;
+  padding:28px 28px 0;
+}
+.feat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  max-width:1180px;margin:0 auto;
+  padding-bottom:0;
+}
+@media(min-width:680px){.feat-grid{grid-template-columns:repeat(4,1fr)}}
+
+.feat-card{
+  border:1.5px solid #e4e8ed;
+  border-radius:10px;
+  padding:18px 16px;
+  display:flex;align-items:flex-start;gap:13px;
+  background:#fff;
+  transition:box-shadow .2s;
+}
+.feat-card:hover{box-shadow:0 3px 16px rgba(0,0,0,0.08)}
+
+.feat-icon-box{
+  width:44px;height:44px;flex-shrink:0;
+  background:#1c3d2b;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.feat-icon-box svg{width:22px;height:22px;color:#fff;stroke-width:2.2}
+
+.feat-body h3{
+  font-size:13.5px;font-weight:700;color:#111827;
+  margin-bottom:5px;line-height:1.3;
+}
+.feat-body p{
+  font-size:12px;color:#6b7280;line-height:1.55;font-weight:400;
+}
+
+/* ─── BROWSE SECTION ─────────────────────────────── */
+.browse{
+  padding:30px 28px 50px;
+  background:#fff;
+}
+
+/* ─── WHY CHOOSE US ──────────────────────────────── */
+.why{
+  background:#f8faf9;
+  padding:60px 28px;
+  border-top:1px solid #e8ede9;
+}
+.why-inner{max-width:1180px;margin:0 auto}
+.why-head{text-align:center;margin-bottom:48px}
+.why-eyebrow{
+  display:inline-block;
+  font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:#2d6a4f;margin-bottom:12px;
+}
+.why-head h2{
+  font-size:clamp(22px,3.5vw,34px);font-weight:800;color:#111827;
+  letter-spacing:-0.02em;margin-bottom:14px;
+}
+.why-head p{
+  font-size:15px;color:#6b7280;line-height:1.68;max-width:520px;margin:0 auto;
+}
+
+/* Stats row */
+.why-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+  margin-bottom:48px;
+}
+@media(min-width:680px){.why-stats{grid-template-columns:repeat(4,1fr)}}
+.stat-card{
+  background:#fff;border:1.5px solid #e4e8ed;border-radius:10px;
+  padding:24px 20px;text-align:center;
+  transition:box-shadow .2s;
+}
+.stat-card:hover{box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.stat-num{
+  font-size:clamp(26px,4vw,36px);font-weight:800;color:#1c3d2b;
+  letter-spacing:-0.03em;line-height:1;margin-bottom:6px;
+}
+.stat-num span{font-size:0.6em;font-weight:700;vertical-align:super}
+.stat-label{font-size:12.5px;font-weight:500;color:#6b7280}
+
+/* Testimonials */
+.testi-grid{
+  display:grid;grid-template-columns:1fr;gap:16px;
+}
+@media(min-width:540px){.testi-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+
+.testi-card{
+  background:#fff;border:1.5px solid #e4e8ed;border-radius:12px;
+  padding:24px 22px 22px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:box-shadow .2s,transform .18s;
+}
+.testi-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.09);transform:translateY(-2px)}
+
+.testi-stars{display:flex;gap:3px}
+.testi-stars svg{width:16px;height:16px;fill:#f59e0b;color:#f59e0b}
+
+.testi-quote{
+  font-size:14px;color:#374151;line-height:1.68;font-weight:400;
+  flex:1;
+}
+.testi-quote::before{content:'\201C';font-size:32px;color:#d1fae5;line-height:0;vertical-align:-12px;margin-right:2px;font-family:Georgia,serif}
+
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:4px;border-top:1px solid #f3f4f6}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  background:#e5e7eb;
+}
+.testi-meta h4{font-size:13.5px;font-weight:700;color:#111827;margin-bottom:1px}
+.testi-meta span{font-size:11.5px;color:#9ca3af;font-weight:400}
+
+/* ─── FOOTER ─────────────────────────────────────── */
+.footer{
+  background:#111d17;
+  color:#d1d5db;
+  padding:56px 28px 0;
+}
+.footer-inner{max-width:1180px;margin:0 auto}
+
+.footer-top{
+  display:grid;
+  grid-template-columns:1fr;gap:36px;
+  padding-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+@media(min-width:640px){.footer-top{grid-template-columns:1.8fr 1fr 1fr}}
+
+/* Brand col */
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.footer-logo-box{
+  width:40px;height:40px;background:#1c3d2b;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.footer-logo-box svg{width:24px;height:24px}
+.footer-logo-name{font-size:13px;font-weight:800;color:#fff;letter-spacing:0.06em;text-transform:uppercase;line-height:1}
+.footer-logo-sub{font-size:8px;font-weight:500;color:#6b7280;letter-spacing:0.18em;text-transform:uppercase}
+.footer-desc{font-size:13.5px;color:#9ca3af;line-height:1.7;margin-bottom:20px;max-width:280px}
+.footer-socials{display:flex;gap:10px}
+.social-btn{
+  width:36px;height:36px;border-radius:7px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.social-btn:hover{background:rgba(255,255,255,0.14)}
+.social-btn svg{width:17px;height:17px;color:#9ca3af}
+
+/* Link cols */
+.footer-col h4{
+  font-size:13px;font-weight:700;color:#fff;
+  letter-spacing:0.04em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.footer-col ul{display:flex;flex-direction:column;gap:11px}
+.footer-col ul a{
+  font-size:13.5px;color:#9ca3af;
+  transition:color .15s;
+}
+.footer-col ul a:hover{color:#fff}
+
+
+
+/* Bottom bar */
+.footer-bottom{
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+  padding:20px 0;
+  text-align:center;
+}
+@media(min-width:640px){
+  .footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+}
+.footer-bottom p{font-size:12.5px;color:#6b7280}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{font-size:12.5px;color:#6b7280;transition:color .15s}
+.footer-bottom-links a:hover{color:#fff}
+.browse-inner{max-width:1180px;margin:0 auto}
+
+.browse-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.browse-head h2{
+  font-size:clamp(17px,2.5vw,22px);
+  font-weight:800;color:#111827;
+  letter-spacing:-0.015em;
+}
+.browse-all{
+  font-size:13.5px;font-weight:600;color:#2d6a4f;
+  transition:color .15s;
+}
+.browse-all:hover{color:#1c3d2b}
+
+.prop-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+@media(min-width:680px){.prop-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+
+.prop-card{
+  border:1.5px solid #e4e8ed;
+  border-radius:10px;overflow:hidden;
+  background:#fff;
+  transition:box-shadow .2s,transform .18s;
+  cursor:pointer;
+}
+.prop-card:hover{
+  box-shadow:0 8px 28px rgba(0,0,0,0.13);
+  transform:translateY(-3px);
+}
+
+.prop-thumb{
+  width:100%;
+  /* exact ratio from screenshot — image area is ~2:1.4 */
+  aspect-ratio:16/11;
+  object-fit:cover;
+}
+
+.prop-footer{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 14px 16px;
+}
+.prop-icon-box{
+  width:40px;height:40px;flex-shrink:0;
+  background:#1c3d2b;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+}
+.prop-icon-box svg{width:20px;height:20px;color:#fff;stroke-width:2}
+
+.prop-label h3{
+  font-size:14px;font-weight:700;color:#111827;
+  margin-bottom:2px;line-height:1.25;
+}
+.prop-label p{
+  font-size:11.5px;color:#6b7280;line-height:1.4;font-weight:400;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="nav">
+  <a class="logo" href="#">
+    <div class="logo-box">
+      <!-- House icon matching original dark green box -->
+      <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 3L2 12.5V23h7.5V17h7V23H23V12.5L13 3Z" fill="#fff" fill-opacity=".95"/>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <span class="logo-name">Twinforce</span>
+      <span class="logo-sub">Properties</span>
+    </div>
+  </a>
+
+  <ul class="nav-menu">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="listings.html">Listings</a></li>
+    <li><a href="admin-listings.html">Dashboard</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-saved">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+      Saved
+    </button>
+    <button class="btn-list" onclick="window.location='admin-listings.html'">Dashboard</button>
+    <button class="btn-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-topbar"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-h1">Find Your Perfect Property<br>with Twinforce Properties</h1>
+    <p class="hero-p">Explore verified listings across top locations. Your next home or investment is just a search away.</p>
+
+    <!-- Search Box -->
+    <div class="sbox">
+      <div class="sbox-tabs">
+        <button class="sbox-tab on" onclick="switchTab(this)">Buy</button>
+        <button class="sbox-tab" onclick="switchTab(this)">Rent</button>
+        <button class="sbox-tab" onclick="switchTab(this)">Commercial</button>
+      </div>
+      <div class="sbox-fields">
+        <div class="f-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" placeholder="Search by location, area or keyword"/>
+        </div>
+        <div class="f-selects">
+          <div class="f-sel">
+            <select>
+              <option value="">All States</option>
+              <option>California</option>
+              <option>New York</option>
+              <option>Texas</option>
+              <option>Florida</option>
+            </select>
+          </div>
+          <div class="f-sel">
+            <select>
+              <option value="">Select Area</option>
+              <option>Downtown</option>
+              <option>Suburbs</option>
+              <option>Rural</option>
+            </select>
+          </div>
+          <div class="f-sel">
+            <select>
+              <option value="">Property Type</option>
+              <option>Houses</option>
+              <option>Apartments</option>
+              <option>Commercial</option>
+              <option>Land</option>
+            </select>
+          </div>
+        </div>
+        <button class="f-btn">Search Properties</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section class="features">
+  <div class="feat-grid">
+
+    <div class="feat-card">
+      <div class="feat-icon-box">
+        <!-- checkmark / verified -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="feat-body">
+        <h3>Verified Listings</h3>
+        <p>Explore verified listings across top locations.</p>
+      </div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon-box">
+        <!-- tag / price -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+      </div>
+      <div class="feat-body">
+        <h3>Best Prices</h3>
+        <p>Best Price and the vest prices of range.</p>
+      </div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon-box">
+        <!-- headset / support -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18v-6a9 9 0 0118 0v6"/>
+          <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3z"/>
+          <path d="M3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
+        </svg>
+      </div>
+      <div class="feat-body">
+        <h3>Expert Support</h3>
+        <p>Expert your relevant support and interpest.</p>
+      </div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon-box">
+        <!-- shield -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="feat-body">
+        <h3>Secure Transactions</h3>
+        <p>Secure veriling secure transactions.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ BROWSE ═══════════════ -->
+<section class="browse">
+  <div class="browse-inner">
+    <div class="browse-head">
+      <h2>Browse by Property Type</h2>
+      <a href="#" class="browse-all">View all properties</a>
+    </div>
+
+    <div class="prop-grid">
+
+      <!-- Houses -->
+      <div class="prop-card">
+        <img class="prop-thumb"
+          src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80"
+          alt="Houses" loading="lazy"/>
+        <div class="prop-footer">
+          <div class="prop-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div class="prop-label">
+            <h3>Houses</h3>
+            <p>Houses Listing<br/>1,245 Listings</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apartments -->
+      <div class="prop-card">
+        <img class="prop-thumb"
+          src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80"
+          alt="Apartments" loading="lazy"/>
+        <div class="prop-footer">
+          <div class="prop-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="18" rx="1"/>
+              <line x1="8" y1="3" x2="8" y2="21"/>
+              <line x1="16" y1="3" x2="16" y2="21"/>
+              <line x1="2" y1="9" x2="22" y2="9"/>
+              <line x1="2" y1="15" x2="22" y2="15"/>
+            </svg>
+          </div>
+          <div class="prop-label">
+            <h3>Apartments</h3>
+            <p>Bell Apartments<br/>932 Listings</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commercial -->
+      <div class="prop-card">
+        <img class="prop-thumb"
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80"
+          alt="Commercial" loading="lazy"/>
+        <div class="prop-footer">
+          <div class="prop-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="1"/>
+              <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+            </svg>
+          </div>
+          <div class="prop-label">
+            <h3>Commercial</h3>
+            <p>Commercial<br/>378 Listings</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Land -->
+      <div class="prop-card">
+        <img class="prop-thumb"
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80"
+          alt="Land" loading="lazy"/>
+        <div class="prop-footer">
+          <div class="prop-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+            </svg>
+          </div>
+          <div class="prop-label">
+            <h3>Land</h3>
+            <p>Land Listing<br/>737 Listings</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY CHOOSE US + TESTIMONIALS ═══════════════ -->
+<section class="why">
+  <div class="why-inner">
+
+    <div class="why-head">
+      <span class="why-eyebrow">Why Choose Us</span>
+      <h2>Trusted by Thousands of<br/>Happy Homeowners</h2>
+      <p>From first-time buyers to seasoned investors, Twinforce Properties delivers a seamless experience at every step.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="why-stats">
+      <div class="stat-card">
+        <div class="stat-num">12<span>K+</span></div>
+        <div class="stat-label">Properties Listed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8<span>K+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testi-quote">Twinforce made finding our dream home incredibly easy. The verified listings gave us total confidence and the agent support was outstanding throughout.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="James Okafor"/>
+          <div class="testi-meta">
+            <h4>James Okafor</h4>
+            <span>First-Time Homeowner, Lagos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testi-quote">We sold our commercial property in under three weeks at above asking price. The team's market knowledge and transaction security are second to none.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="Amina Bello"/>
+          <div class="testi-meta">
+            <h4>Amina Bello</h4>
+            <span>Property Investor, Abuja</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testi-quote">The best prices and the smoothest rental process I've experienced. Twinforce's platform is clean, fast, and the listings are always accurate — no surprises.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=80&q=80" alt="Chidi Eze"/>
+          <div class="testi-meta">
+            <h4>Chidi Eze</h4>
+            <span>Tenant, Port Harcourt</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-box">
+            <svg viewBox="0 0 26 26" fill="none"><path d="M13 3L2 12.5V23h7.5V17h7V23H23V12.5L13 3Z" fill="#fff" fill-opacity=".95"/></svg>
+          </div>
+          <div>
+            <div class="footer-logo-name">Twinforce</div>
+            <div class="footer-logo-sub">Properties</div>
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">List Property</a></li>
+        </ul>
+      </div>
+
+      <!-- Property Types -->
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Buy</a></li>
+          <li><a href="#">Rent</a></li>
+          <li><a href="#">Commercial</a></li>
+          <li><a href="#">Land</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© 2025 Twinforce Properties. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchTab(el){
+  document.querySelectorAll('.sbox-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+</script>
+</body>
+</html>

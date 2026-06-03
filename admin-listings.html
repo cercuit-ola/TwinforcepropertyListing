@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin — Listings · Twinforce Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',sans-serif;background:#f5f6f8;color:#111827;-webkit-font-smoothing:antialiased;display:flex}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button,select,input{font-family:inherit;cursor:pointer}
+
+:root{
+  --green:#1a3d2b;
+  --green-mid:#2d6a4f;
+  --green-active:#1e4d35;
+  --green-pale:#eaf5ee;
+  --white:#fff;
+  --bg:#f5f6f8;
+  --sidebar-bg:#111827;
+  --sidebar-text:rgba(255,255,255,0.65);
+  --sidebar-active:#fff;
+  --border:#e5e7eb;
+  --text:#111827;
+  --muted:#6b7280;
+  --light:#9ca3af;
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:14px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.09);
+}
+
+/* ════════════════ SIDEBAR ════════════════ */
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:var(--sidebar-bg);
+  display:flex;flex-direction:column;
+  height:100vh;position:sticky;top:0;
+  overflow-y:auto;
+}
+
+.sidebar-logo{
+  display:flex;align-items:center;gap:10px;
+  padding:20px 18px;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.sidebar-logo-icon{
+  width:38px;height:38px;background:var(--green);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sidebar-logo-icon svg{width:22px;height:22px}
+.sidebar-brand{font-size:13px;font-weight:800;color:#fff;letter-spacing:0.02em;text-transform:uppercase;line-height:1.1}
+.sidebar-brand-sub{font-size:8px;color:rgba(255,255,255,0.4);letter-spacing:0.14em;text-transform:uppercase;margin-top:2px}
+
+.sidebar-user{
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.sidebar-user-left{display:flex;align-items:center;gap:10px}
+.sidebar-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(255,255,255,0.15)}
+.sidebar-username{font-size:13px;font-weight:600;color:#fff}
+.sidebar-role{font-size:11px;color:rgba(255,255,255,0.45);margin-top:1px}
+.sidebar-chevron{width:16px;height:16px;color:rgba(255,255,255,0.4)}
+
+.sidebar-section{
+  padding:16px 18px 4px;
+  font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;padding:4px 10px}
+
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--radius-sm);
+  font-size:13.5px;font-weight:500;color:var(--sidebar-text);
+  transition:background .15s,color .15s;cursor:pointer;border:none;background:none;width:100%;
+}
+.sidebar-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+.sidebar-item.active{background:var(--green);color:#fff;font-weight:600}
+.sidebar-item svg{width:17px;height:17px;flex-shrink:0;opacity:0.8}
+.sidebar-item.active svg{opacity:1}
+
+.sidebar-add{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 10px;border-radius:var(--radius-sm);
+  font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.55);
+  transition:color .15s;cursor:pointer;
+}
+.sidebar-add:hover{color:#fff}
+.sidebar-add-icon{
+  width:20px;height:20px;border-radius:4px;
+  border:1.5px dashed rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:border-color .15s;
+}
+.sidebar-add:hover .sidebar-add-icon{border-color:rgba(255,255,255,0.6)}
+.sidebar-add-icon svg{width:12px;height:12px}
+
+.sidebar-spacer{flex:1}
+
+/* ════════════════ MAIN ════════════════ */
+.main{
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;
+  height:100vh;overflow-y:auto;
+  background:var(--bg);
+}
+
+/* TOP BAR */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 28px 0;
+  margin-bottom:24px;
+}
+.topbar-title{font-size:26px;font-weight:800;color:var(--text);letter-spacing:-0.02em}
+.btn-add{
+  display:flex;align-items:center;gap:7px;
+  background:var(--green);color:#fff;
+  font-size:13.5px;font-weight:600;
+  padding:10px 20px;border:none;border-radius:var(--radius-sm);
+  transition:background .15s;
+}
+.btn-add:hover{background:var(--green-mid)}
+.btn-add svg{width:16px;height:16px}
+
+/* STAT CARDS */
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  padding:0 28px;
+  margin-bottom:24px;
+}
+@media(min-width:1100px){.stats-row{grid-template-columns:repeat(4,1fr)}}
+
+.stat-card{
+  background:#fff;border-radius:var(--radius-lg);
+  border:1px solid var(--border);
+  padding:18px 20px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s;
+}
+.stat-card:hover{box-shadow:var(--shadow-md)}
+.stat-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.02em}
+.stat-num{font-size:30px;font-weight:800;color:var(--text);letter-spacing:-0.03em;line-height:1}
+.stat-sub{font-size:11.5px;color:var(--light);margin-top:5px}
+.stat-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.stat-icon svg{width:22px;height:22px}
+.stat-icon.blue{background:#eff6ff} .stat-icon.blue svg{color:#2563eb}
+.stat-icon.green{background:#f0fdf4} .stat-icon.green svg{color:#16a34a}
+.stat-icon.amber{background:#fffbeb} .stat-icon.amber svg{color:#d97706}
+.stat-icon.red{background:#fff1f2} .stat-icon.red svg{color:#e11d48}
+
+/* LISTINGS TABLE CARD */
+.table-card{
+  background:#fff;border-radius:var(--radius-lg);
+  border:1px solid var(--border);
+  margin:0 28px 28px;
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+
+/* Table Toolbar */
+.table-toolbar{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.tb-search-wrap{position:relative;flex:1;min-width:200px}
+.tb-search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--light);pointer-events:none}
+.tb-search{
+  width:100%;height:38px;padding:0 12px 0 34px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:13px;color:var(--text);outline:none;background:#fff;
+  transition:border-color .15s;
+}
+.tb-search:focus{border-color:var(--green)}
+.tb-search::placeholder{color:#adb5bd}
+
+.tb-select{
+  height:38px;padding:0 30px 0 11px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:13px;color:var(--text);background:#fff;
+  appearance:none;outline:none;min-width:120px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+  transition:border-color .15s;
+}
+.tb-select:focus{border-color:var(--green)}
+
+.btn-filter{
+  display:flex;align-items:center;gap:7px;
+  height:38px;padding:0 14px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:13px;font-weight:500;color:var(--text);
+  background:#fff;transition:background .15s,border-color .15s;
+  white-space:nowrap;
+}
+.btn-filter:hover{background:var(--bg)}
+.btn-filter svg{width:15px;height:15px;color:var(--muted)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:1px solid var(--border)}
+thead th{
+  font-size:11px;font-weight:700;color:var(--light);
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:12px 16px;text-align:left;white-space:nowrap;
+  background:#fafafa;
+}
+tbody tr{
+  border-bottom:1px solid var(--border);
+  transition:background .12s;
+}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#fafafa}
+td{padding:14px 16px;font-size:13.5px;color:var(--text);vertical-align:middle}
+
+/* Property cell */
+.td-prop{display:flex;align-items:center;gap:12px}
+.td-thumb{
+  width:52px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0;
+  border:1px solid var(--border);
+}
+.td-prop-name{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.3}
+.td-prop-sub{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* Location cell */
+.td-loc{display:flex;align-items:flex-start;gap:5px}
+.td-loc svg{width:13px;height:13px;color:var(--green);margin-top:2px;flex-shrink:0}
+.td-loc-state{font-size:13px;font-weight:500;color:var(--text)}
+.td-loc-city{font-size:11.5px;color:var(--muted)}
+
+/* Type cell */
+.td-type{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.td-type svg{width:15px;height:15px;flex-shrink:0}
+
+/* Price */
+.td-price{font-size:13.5px;font-weight:700;color:var(--text)}
+
+/* Status badges */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:600;
+  padding:4px 10px;border-radius:20px;
+  white-space:nowrap;
+}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;display:block}
+.badge-active{background:#f0fdf4;color:#15803d} .badge-active::before{background:#16a34a}
+.badge-pending{background:#fffbeb;color:#b45309} .badge-pending::before{background:#d97706}
+.badge-sold{background:#f1f5f9;color:#475569} .badge-sold::before{background:#94a3b8}
+
+/* Actions */
+.td-actions{display:flex;align-items:center;gap:8px}
+.action-btn{
+  width:30px;height:30px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:1px solid var(--border);
+  transition:background .15s,border-color .15s;
+}
+.action-btn:hover{background:var(--bg)}
+.action-btn svg{width:14px;height:14px;color:var(--muted)}
+
+/* TABLE FOOTER */
+.table-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;gap:12px;
+}
+.table-count{font-size:12.5px;color:var(--muted)}
+
+.pagination{display:flex;align-items:center;gap:4px}
+.pg-btn{
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:6px;
+  font-size:13px;font-weight:500;color:var(--text);
+  background:#fff;transition:all .15s;
+}
+.pg-btn:hover:not(.active):not(.dots){background:var(--bg)}
+.pg-btn.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.pg-btn.dots{border:none;background:none;cursor:default;color:var(--light)}
+.pg-btn.last{font-size:12px;width:auto;padding:0 10px}
+.pg-arrow svg{width:14px;height:14px}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<aside class="sidebar">
+  <!-- Logo -->
+  <a class="sidebar-logo" href="index.html" style="text-decoration:none">
+    <div class="sidebar-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="white" fill-opacity="0.95"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sidebar-brand">Twinforce</div>
+      <div class="sidebar-brand-sub">Properties</div>
+    </div>
+  </a>
+
+  <!-- User -->
+  <div class="sidebar-user">
+    <div class="sidebar-user-left">
+      <img class="sidebar-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Samuel Okediji"/>
+      <div>
+        <div class="sidebar-username">Samuel Okediji</div>
+        <div class="sidebar-role">Admin</div>
+      </div>
+    </div>
+    <svg class="sidebar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+
+  <!-- LISTINGS section -->
+  <div class="sidebar-section">Listings</div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </button>
+    <button class="sidebar-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      All Listings
+    </button>
+    <div class="sidebar-add">
+      <div class="sidebar-add-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      Add New Listing
+    </div>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+      Categories
+    </button>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Locations
+    </button>
+  </nav>
+
+  <!-- MANAGE section -->
+  <div class="sidebar-section">Manage</div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Enquiries
+    </button>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Bookings
+    </button>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Users
+    </button>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Agents
+    </button>
+  </nav>
+
+  <!-- ANALYTICS section -->
+  <div class="sidebar-section">Analytics</div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Reports
+    </button>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Performance
+    </button>
+  </nav>
+
+  <!-- SETTINGS section -->
+  <div class="sidebar-section">Settings</div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 1 0 4.93 19.07 10 10 0 0 0 19.07 4.93z"/></svg>
+      Settings
+    </button>
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profile
+    </button>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <nav class="sidebar-nav" style="padding-bottom:16px">
+    <button class="sidebar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </button>
+  </nav>
+</aside>
+
+<!-- ════════════════ MAIN CONTENT ════════════════ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <h1 class="topbar-title">Listings</h1>
+    <button class="btn-add">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add New Listing
+    </button>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div>
+        <div class="stat-label">Total Listings</div>
+        <div class="stat-num">128</div>
+        <div class="stat-sub">All properties</div>
+      </div>
+      <div class="stat-icon blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="stat-label">Active Listings</div>
+        <div class="stat-num">96</div>
+        <div class="stat-sub">Currently live</div>
+      </div>
+      <div class="stat-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-num">14</div>
+        <div class="stat-sub">Awaiting approval</div>
+      </div>
+      <div class="stat-icon amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="stat-label">Sold/Rented</div>
+        <div class="stat-num">18</div>
+        <div class="stat-sub">This month</div>
+      </div>
+      <div class="stat-icon red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE CARD -->
+  <div class="table-card">
+
+    <!-- Toolbar -->
+    <div class="table-toolbar">
+      <div class="tb-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="tb-search" type="text" placeholder="Search properties by name, location..."/>
+      </div>
+      <select class="tb-select">
+        <option>All Status</option>
+        <option>Active</option>
+        <option>Pending</option>
+        <option>Sold</option>
+      </select>
+      <select class="tb-select">
+        <option>All Types</option>
+        <option>House</option>
+        <option>Apartment</option>
+        <option>Commercial</option>
+        <option>Land</option>
+      </select>
+      <select class="tb-select">
+        <option>All Locations</option>
+        <option>Lagos State</option>
+        <option>FCT, Abuja</option>
+        <option>Ogun State</option>
+      </select>
+      <button class="btn-filter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        Filter
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td>
+              <div class="td-prop">
+                <img class="td-thumb" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=120&q=80" alt="Luxury Duplex"/>
+                <div>
+                  <div class="td-prop-name">Luxury 4 Bedroom Duplex</div>
+                  <div class="td-prop-sub">Lekki Phase 1</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="td-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <div class="td-loc-state">Lagos State</div>
+                  <div class="td-loc-city">Lekki</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="td-type">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                House
+              </div>
+            </td>
+            <td><div class="td-price">₦120,000,000</div></td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <div class="td-actions">
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="td-prop">
+                <img class="td-thumb" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=120&q=80" alt="Apartment"/>
+                <div>
+                  <div class="td-prop-name">Modern 2 Bedroom Apartment</div>
+                  <div class="td-prop-sub">Victoria Island</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="td-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><div class="td-loc-state">Lagos State</div><div class="td-loc-city">VI</div></div>
+              </div>
+            </td>
+            <td>
+              <div class="td-type">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="1"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
+                Apartment
+              </div>
+            </td>
+            <td><div class="td-price">₦85,000,000</div></td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <div class="td-actions">
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="td-prop">
+                <img class="td-thumb" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=120&q=80" alt="Bungalow"/>
+                <div>
+                  <div class="td-prop-name">3 Bedroom Bungalow</div>
+                  <div class="td-prop-sub">Gwarinpa</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="td-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><div class="td-loc-state">FCT, Abuja</div><div class="td-loc-city">Gwarinpa</div></div>
+              </div>
+            </td>
+            <td>
+              <div class="td-type">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                House
+              </div>
+            </td>
+            <td><div class="td-price">₦45,000,000</div></td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td>
+              <div class="td-actions">
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="td-prop">
+                <img class="td-thumb" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=120&q=80" alt="Commercial"/>
+                <div>
+                  <div class="td-prop-name">Commercial Plaza</div>
+                  <div class="td-prop-sub">Wuse 2</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="td-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><div class="td-loc-state">FCT, Abuja</div><div class="td-loc-city">Wuse</div></div>
+              </div>
+            </td>
+            <td>
+              <div class="td-type">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                Commercial
+              </div>
+            </td>
+            <td><div class="td-price">₦350,000,000</div></td>
+            <td><span class="badge badge-active">Active</span></td>
+            <td>
+              <div class="td-actions">
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="td-prop">
+                <img class="td-thumb" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=120&q=80" alt="Land"/>
+                <div>
+                  <div class="td-prop-name">500sqm Residential Land</div>
+                  <div class="td-prop-sub">Abijo GRA</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="td-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><div class="td-loc-state">Lagos State</div><div class="td-loc-city">Abijo</div></div>
+              </div>
+            </td>
+            <td>
+              <div class="td-type">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Land
+              </div>
+            </td>
+            <td><div class="td-price">₦25,000,000</div></td>
+            <td><span class="badge badge-sold">Sold</span></td>
+            <td>
+              <div class="td-actions">
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Footer -->
+    <div class="table-footer">
+      <span class="table-count">Showing 1 to 5 of 128 results</span>
+      <div class="pagination">
+        <button class="pg-btn pg-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="pg-btn active">1</button>
+        <button class="pg-btn">2</button>
+        <button class="pg-btn">3</button>
+        <button class="pg-btn dots">…</button>
+        <button class="pg-btn last">26</button>
+        <button class="pg-btn pg-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+  </div><!-- end table-card -->
+
+</main>
+
+</body>
+</html>
